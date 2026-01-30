@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFarm Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fa; color: #333; }
+    header {
+      background: linear-gradient(90deg, #2e7d32, #4caf50);
+      color: white; padding: 15px 30px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    header h1 { margin: 0; font-size: 22px; }
+    nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+    nav a { color: white; text-decoration: none; font-weight: bold; transition: 0.2s; }
+    nav a:hover { color: #ffeb3b; }
+    .lang-select { padding: 6px 10px; border-radius: 6px; border: none; font-weight: bold; background: white; color: #2e7d32; }
+    .header-right { display: flex; align-items: center; gap: 15px; }
+
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+    section { display: none; }
+    section.active { display: block; }
+    footer { text-align: center; padding: 20px; background: #4caf50; color: white; margin-top: 40px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card {
+      background: white; padding: 20px; border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border: 1px solid #eee;
+      transition: transform 0.2s, box-shadow 0.2s;
+      min-height: 150px;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); border: 1px solid #4caf50; }
+    .tag { background: #e0f2f1; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-left: 6px; color: #2e7d32; }
+
+    .chat-box { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 15px; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; height: 400px; }
+    .messages { flex: 1; overflow-y: auto; margin-bottom: 10px; }
+    .msg { padding: 8px 12px; margin: 6px 0; border-radius: 8px; max-width: 80%; }
+    .user { background: #e8f5e9; align-self: flex-end; }
+    .bot { background: #f1f1f1; align-self: flex-start; }
+    .chat-input { display: flex; gap: 10px; }
+    .chat-input input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    .chat-input button { padding: 10px 15px; background: #2e7d32; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    .chat-input button:hover { background: #1b5e20; }
+
+    .weather-widget {
+      position: fixed; bottom: 50px; right: 20px;
+      background: white; border: 1px solid #ddd;
+      border-radius: 10px; padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 150px; font-size: 14px;
+    }
+    .weather-widget h4 { margin: 0 0 8px; font-size: 16px; color: #2e7d32; }
+
+    /* Modal */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+    .modal-content {
+      background: white; margin: 10% auto; padding: 20px; border-radius: 12px;
+      width: 90%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .modal-content h3 { margin-top: 0; color: #2e7d32; }
+    .modal-content ul { padding-left: 20px; }
+    .modal-content li { margin: 8px 0; }
+    .modal-content a { color: #2e7d32; font-weight: bold; text-decoration: none; }
+    .modal-content a:hover { text-decoration: underline; }
+    .close { float: right; font-size: 20px; cursor: pointer; color: red; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1 id="title">🌱 TechFarm</h1>
+    <div class="header-right">
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('home')" id="nav-home">Home</a></li>
+          <li><a href="#" onclick="showPage('assistant')" id="nav-assistant">AI Assistant</a></li>
+          <li><a href="#" onclick="showPage('market')" id="nav-market">Market</a></li>
+          <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <select class="lang-select" id="language" onchange="setLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="ml">മലയാളം</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="container">
+
+    <!-- Home -->
+    <section id="home" class="active">
+      <h2 id="home-title">Welcome to Agro Net 🌾</h2>
+      <p id="home-desc">Grow with AGRO NET  guidence - its AI stride for farmer  .</p>
+
+      <h2 id="features-title">Features 🚜</h2>
+      <div class="grid">
+        <div class="card"><h3 id="f1a">⚠️ Early Warning <span class="tag">Alerts</span></h3><p id="f1a-desc">Get alerts for pest attacks, weather changes, and crop diseases.</p></div>
+        <div class="card"><h3 id="f2a">📊 Market Intelligence <span class="tag">Market</span></h3><p id="f2a-desc">Real-time market prices and demand forecasting.</p></div>
+        <div class="card"><h3 id="f3a">🌐 Multilingual <span class="tag">Language</span></h3><p id="f3a-desc">Support for Malayalam, Tamil, English.</p></div>
+        <div class="card"><h3 id="f4a">🌾 Crop Protection <span class="tag">Protection</span></h3><p id="f4a-desc">AI-powered detection and treatment recommendations with visual guides.</p></div>
+
+        <!-- Schemes Card (Updated to open modal) -->
+        <div class="card" onclick="openSchemesModal()">
+          <h3 id="f5a">📢 Schemes <span class="tag">Finance</span></h3>
+          <p id="f5a-desc">Stay updated on government schemes, subsidies and insurance opportunities.</p>
+        </div>
+
+        <div class="card"><h3 id="f6a">🗪 Community <span class="tag">Connection</span></h3><p id="f6a-desc">Connect with other farmers, share experiences and learn from the community.</p></div>
+      </div>
+    </section>
+
+    <!-- Market -->
+    <section id="market">
+      <h2 id="market-title">Market Prices 📊</h2>
+      <div class="grid">
+        <div class="card"><h3 id="crop1">Tomato</h3><p id="price1">₹40/kg</p></div>
+        <div class="card"><h3 id="crop2">Wheat</h3><p id="price2">₹25/kg</p></div>
+        <div class="card"><h3 id="crop3">Onion</h3><p id="price3">₹30/kg</p></div>
+        <div class="card"><h3 id="crop4">Rice</h3><p id="price4">₹50/kg</p></div>
+      </div>
+    </section>
+
+    <!-- Assistant -->
+    <section id="assistant">
+      <h2 id="assistant-title">AI Assistant 🤖</h2>
+      <div class="chat-box">
+        <div class="messages" id="chat"></div>
+        <div class="chat-input">
+          <input type="text" id="userInput" placeholder="Ask me anything...">
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 id="contact-title">Contact Us 📞</h2>
+      <p>Email: support@techfarm.com</p>
+    </section>
+
+  </div>
+
+  <!-- Weather Widget -->
+  <div class="weather-widget" id="weather">
+    <h4 id="weather-title">🌦 Weather</h4>
+    <p id="weather-temp">Temperature: 29°C</p>
+    <p id="weather-cond">Condition: Sunny ☀️</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p id="footer-text">TechFarm - Empowering Farmers 🌾</p>
+  </footer>
+
+  <!-- Modal for Schemes -->
+  <div id="schemesModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeSchemesModal()">&times;</span>
+      <h3>🌾 Government Schemes – Official Links</h3>
+      <ul>
+        <li><a href="https://aims.kerala.gov.in" target="_blank">AIMS Kerala</a></li>
+        <li><a href="https://smart.kerala.gov.in" target="_blank">SMART Kerala</a></li>
+        <li><a href="https://keralaagriculture.gov.in" target="_blank">Kerala Agriculture Dept.</a></li>
+        <li><a href="https://kathir.kerala.gov.in" target="_blank">Kathir App</a></li>
+        <li><a href="https://pmfby.gov.in" target="_blank">PM Fasal Bima Yojana</a></li>
+        <li><a href="https://pmksy.gov.in" target="_blank">PM Krishi Sinchayee Yojana</a></li>
+        <li><a href="https://soilhealth.dac.gov.in" target="_blank">Soil Health Card</a></li>
+        <li><a href="https://enam.gov.in" target="_blank">National Agriculture Market (eNAM)</a></li>
+        <li><a href="https://agriinsurance.gov.in" target="_blank">Agri-Insurance Portal</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    function sendMessage() {
+      let input = document.getElementById("userInput");
+      let msg = input.value.trim();
+      if (!msg) return;
+      addMessage(msg, "user");
+      input.value = "";
+      setTimeout(() => addMessage("Response for: " + msg, "bot"), 600);
+    }
+
+    function addMessage(text, sender) {
+      let chat = document.getElementById("chat");
+      let div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.innerText = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    // ✅ Modal handling
+    function openSchemesModal() {
+      document.getElementById("schemesModal").style.display = "block";
+    }
+    function closeSchemesModal() {
+      document.getElementById("schemesModal").style.display = "none";
+    }
+    window.onclick = function(event) {
+      let modal = document.getElementById("schemesModal");
+      if (event.target == modal) modal.style.display = "none";
+    }
+
+    const translations = {
+      en: {
+        title:"🌱 TechFarm","nav-home":"Home","nav-assistant":"AI Assistant","nav-market":"Market","nav-contact":"Contact",
+        "home-title":"Welcome to TechFarm 🌾","home-desc":"AI-powered advisory system for farmers.",
+        "features-title":"Features 🚜",
+        "f1a":"⚠️ Early Warning","f1a-desc":"Get alerts for pest attacks, weather changes, and crop diseases.",
+        "f2a":"📊 Market Intelligence","f2a-desc":"Real-time market prices and demand forecasting.",
+        "f3a":"🌐 Multilingual","f3a-desc":"Support for Malayalam, Tamil, English.",
+        "f4a":"🌾 Crop Protection","f4a-desc":"AI-powered detection and treatment recommendations with visual guides.",
+        "f5a":"📢 Schemes","f5a-desc":"Stay updated on government schemes, subsidies and insurance opportunities.",
+        "f6a":"🗪 Community","f6a-desc":"Connect with other farmers, share experiences and learn from the community.",
+        "market-title":"Market Prices 📊","crop1":"Tomato","price1":"₹40/kg","crop2":"Wheat","price2":"₹25/kg","crop3":"Onion","price3":"₹30/kg","crop4":"Rice","price4":"₹50/kg",
+        "assistant-title":"AI Assistant 🤖","contact-title":"Contact Us 📞","footer-text":"© 2025 TechFarm - Empowering Farmers 🌾",
+        "weather-title":"🌦 Weather","weather-temp":"Temperature: 29°C","weather-cond":"Condition: Sunny ☀️"
+      },
+      ta: {
+        title:"🌱 டெக்‌ஃபார்ம்","nav-home":"முகப்பு","nav-assistant":"ஏஐ உதவியாளர்","nav-market":"சந்தை","nav-contact":"தொடர்பு",
+        "home-title":"டெக்‌ஃபார்ம் வரவேற்கிறது 🌾","home-desc":"விவசாயிகளுக்கான ஏஐ ஆலோசனை அமைப்பு.",
+        "features-title":"வசதிகள் 🚜",
+        "f1a":"⚠️ முன்னறிவிப்பு","f1a-desc":"பூச்சி தாக்குதல், வானிலை மாற்றங்கள் மற்றும் பயிர் நோய்களுக்கு எச்சரிக்கை.",
+        "f2a":"📊 சந்தை தகவல்","f2a-desc":"உண்மையான சந்தை விலை மற்றும் தேவை முன்னறிவிப்பு.",
+        "f3a":"🌐 பல்மொழி","f3a-desc":"தமிழ், மலையாளம், ஆங்கிலம் ஆதரவு.",
+        "f4a":"🌾 பயிர் பாதுகாப்பு","f4a-desc":"AI மூலம் கண்டறிதல் மற்றும் சிகிச்சை பரிந்துரைகள் காட்சி வழிகாட்டிகளுடன்.",
+        "f5a":"📢 திட்டங்கள்","f5a-desc":"அரசுத் திட்டங்கள், உதவித்தொகைகள் மற்றும் காப்பீட்டு வாய்ப்புகளைப் பற்றி அறிந்திருங்கள்.",
+        "f6a":"🗪 சமூகங்கள்","f6a-desc":"மற்ற விவசாயிகளுடன் இணைந்து அனுபவங்களைப் பகிர்ந்து கற்றுக்கொள்ளுங்கள்.",
+        "market-title":"சந்தை விலை 📊","crop1":"தக்காளி","price1":"₹40/கி.கி","crop2":"கோதுமை","price2":"₹25/கி.கி","crop3":"வெங்காயம்","price3":"₹30/கி.கி","crop4":"அரிசி","price4":"₹50/கி.கி",
+        "assistant-title":"ஏஐ உதவியாளர் 🤖","contact-title":"எங்களை தொடர்பு கொள்ள 📞","footer-text":"© 2025 டெக்‌ஃபார்ம் - விவசாயிகளை வலுப்படுத்துகிறது 🌾",
+        "weather-title":"🌦 வானிலை","weather-temp":"வெப்பநிலை: 29°C","weather-cond":"நிலை: வெயில் ☀️"
+      },
+      ml: {
+        title:"🌱 ടെക്‌ഫാം","nav-home":"ഹോം","nav-assistant":"എഐ അസിസ്റ്റന്റ്","nav-market":"മാർക്കറ്റ്","nav-contact":"ബന്ധപ്പെടുക",
+        "home-title":"ടെക്‌ഫാമിലേക്ക് സ്വാഗതം 🌾","home-desc":"കർഷകർക്ക് വേണ്ടി എഐ അടിസ്ഥാനത്തിലുള്ള ഉപദേശ സംവിധാനം.",
+        "features-title":"സവിശേഷതകൾ 🚜",
+        "f1a":"⚠️ നേരത്തെ മുന്നറിയിപ്പ്","f1a-desc":"കീടാക്രമണം, കാലാവസ്ഥ വ്യതിയാനം, വിള രോഗങ്ങൾ എന്നിവയ്ക്കുള്ള മുന്നറിയിപ്പ്.",
+        "f2a":"📊 മാർക്കറ്റ് ഇന്റൽ","f2a-desc":"റിയൽ ടൈം മാർക്കറ്റ് വിലകളും ഡിമാൻഡ് പ്രവചനങ്ങളും.",
+        "f3a":"🌐 ബഹുഭാഷാ","f3a-desc":"മലയാളം, തമിഴ്, ഇംഗ്ലീഷ് പിന്തുണ.",
+        "f4a":"🌾 വിള സംരക്ഷണം","f4a-desc":"AI അധിഷ്ഠിതമായ കണ്ടെത്തലുകളും ചികിത്സാ നിർദേശങ്ങളും ദൃശ്യ മാർഗ്ഗനിർദേശങ്ങളോടെ.",
+        "f5a":"📢 പദ്ധതികൾ","f5a-desc":"സർക്കാർ പദ്ധതികൾ, സബ്സിഡികളും ഇൻഷുറൻസ് അവസരങ്ങളും അറിയുക.",
+        "f6a":"🗪 സമൂഹം","f6a-desc":"മറ്റു കർഷകരുമായി ബന്ധപ്പെടുക, അനുഭവങ്ങൾ പങ്കിടുക, സമൂഹത്തിൽ നിന്ന് പഠിക്കുക.",
+        "market-title":"മാർക്കറ്റ് വില 📊","crop1":"തക്കാളി","price1":"₹40/കി.ഗ്രാം","crop2":"ഗോതമ്പ്","price2":"₹25/കി.ഗ്രാം","crop3":"ഉള്ളി","price3":"₹30/കി.ഗ്രാം","crop4":"അരി","price4":"₹50/കി.ഗ്രാം",
+        "assistant-title":"എഐ അസിസ്റ്റന്റ് 🤖","contact-title":"ബന്ധപ്പെടുക 📞","footer-text":"© 2025 ടെക്‌ഫാം - കർഷകരെ ശക്തിപ്പെടുത്തുന്നു 🌾",
+        "weather-title":"🌦 കാലാവസ്ഥ","weather-temp":"താപനില: 29°C","weather-cond":"സ്ഥിതി: സൂര്യൻ ☀️"
+      }
+    };
+
+    function setLanguage(lang) {
+      let texts = translations[lang];
+      for (let id in texts) {
+        let el = document.getElementById(id);
+        if (el) el.textContent = texts[id];
+      }
+    }
+  </script>
+</body>
+</html>

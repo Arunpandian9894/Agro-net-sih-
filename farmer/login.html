@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Net - Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4fdf4;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100vh;
+      padding: 40px;
+      position: relative;
+    }
+
+    /* Top-Right Logo */
+    .logo {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      z-index: 999;
+    }
+    .logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    /* Left (Login Form) */
+    .left {
+      flex: 1;
+      max-width: 45%;
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.15);
+    }
+    .left h2 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+    .left p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    label {
+      font-size: 14px;
+      color: #333;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #2e7d32;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .login-btn:hover {
+      background: #1b5e20;
+    }
+    .links {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .links a {
+      color: #2e7d32;
+      text-decoration: none;
+    }
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Right (Image Section) */
+    .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .right img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #fff;
+      color: #f9a825;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .farmers-helped {
+      background: #fff;
+      padding: 15px 25px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #2e7d32;
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo Top-Right -->
+  <div class="logo">
+    <img src="wit.jpg" alt="Agro Net Logo">
+  </div>
+
+  <div class="container">
+    <!-- Left Section -->
+    <div class="left">
+      <h2 id="title">🌾 Agro Net</h2>
+      <p id="subtitle">Welcome back! Please login to continue</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label id="label-username">Email / Username</label>
+          <input type="text" placeholder="Enter your email or username" required>
+        </div>
+        <div class="form-group">
+          <label id="label-password">Password</label>
+          <input type="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="login-btn" id="login-btn">Login</button>
+        <div class="links">
+          <a href="forgetpass.html" id="forgot-link">Forgot Password?</a>
+          <a href="register.html" id="register-link">Register</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right">
+      <img src="https://img.freepik.com/premium-photo/tractor-with-advanced-fuel-efficiency-serene-farmland_153608-103019.jpg" alt="Smart Farming">
+      
+      
+    </div>
+  </div>
+
+  <script>
+    // Translation dictionary
+    const translations = {
+      en: {
+        subtitle: "Welcome back! Please login to continue",
+        username: "Email / Username",
+        password: "Password",
+        login: "Login",
+        forgot: "Forgot Password?",
+        register: "Register"
+      },
+      ml: {
+        subtitle: "തിരികെ വരവ്! ദയവായി തുടരാൻ ലോഗിൻ ചെയ്യുക",
+        username: "ഇമെയിൽ / ഉപയോക്തൃനാമം",
+        password: "രഹസ്യവാക്ക്",
+        login: "ലോഗിൻ",
+        forgot: "രഹസ്യവാക്ക് മറന്നോ?",
+        register: "രജിസ്റ്റർ ചെയ്യുക"
+      },
+      ta: {
+        subtitle: "மீண்டும் வருக! தொடர உள்நுழைக",
+        username: "மின்னஞ்சல் / பயனர்பெயர்",
+        password: "கடவுச்சொல்",
+        login: "உள்நுழை",
+        forgot: "கடவுச்சொல் மறந்துவிட்டதா?",
+        register: "பதிவு செய்யவும்"
+      }
+    };
+
+    // Get saved language from localStorage
+    const lang = localStorage.getItem("selectedLang") || "en";
+
+    // Apply translations
+    document.getElementById("subtitle").textContent = translations[lang].subtitle;
+    document.getElementById("label-username").textContent = translations[lang].username;
+    document.getElementById("label-password").textContent = translations[lang].password;
+    document.getElementById("login-btn").textContent = translations[lang].login;
+    document.getElementById("forgot-link").textContent = translations[lang].forgot;
+    document.getElementById("register-link").textContent = translations[lang].register;
+
+    // Redirect after login
+    document.getElementById("login-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      window.location.href = "dashboard.html";
+    });
+  </script>
+
+</body>
+</html>

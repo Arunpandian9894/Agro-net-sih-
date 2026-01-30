@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Net - Forgot Password</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("https://pixahive.com/wp-content/uploads/2021/04/Farmers-working-in-the-Paddy-Field-410858-pixahive.jpg") 
+                  no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .forgot-container {
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 15px;
+      width: 380px;
+      text-align: center;
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+    .forgot-container h2 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+    .forgot-container p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+    label {
+      font-size: 14px;
+      color: #333;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+    input:focus {
+      border-color: #2e7d32;
+    }
+    .forgot-btn {
+      width: 100%;
+      padding: 12px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .forgot-btn:hover {
+      background: #1b5e20;
+    }
+    .links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .links a {
+      color: #2e7d32;
+      text-decoration: none;
+    }
+    .links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="forgot-container">
+    <h2 id="title">🔑 Forgot Password</h2>
+    <p id="subtitle">Enter your registered email and we’ll send you a reset link</p>
+    <form>
+      <div class="form-group">
+        <label id="label-email">Email</label>
+        <input type="email" id="input-email" placeholder="Enter your email" required>
+      </div>
+      <button type="submit" class="forgot-btn" id="send-btn">Send Reset Link</button>
+      <div class="links">
+        <p id="back-link"><a href="login.html">Back to Login</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        title: "🔑 Forgot Password",
+        subtitle: "Enter your registered email and we’ll send you a reset link",
+        email: "Email",
+        placeholder: "Enter your email",
+        send: "Send Reset Link",
+        back: '<a href="login.html">Back to Login</a>'
+      },
+      ml: {
+        title: "🔑 പാസ്‌വേഡ് മറന്നുവോ?",
+        subtitle: "നിങ്ങളുടെ രജിസ്റ്റർ ചെയ്ത ഇമെയിൽ നൽകുക, റീസെറ്റ് ലിങ്ക് അയയ്ക്കും",
+        email: "ഇമെയിൽ",
+        placeholder: "നിങ്ങളുടെ ഇമെയിൽ നൽകുക",
+        send: "റീസെറ്റ് ലിങ്ക് അയയ്‌ക്കുക",
+        back: '<a href="login.html">ലോഗിൻ പേജിലേക്ക് മടങ്ങുക</a>'
+      },
+      ta: {
+        title: "🔑 கடவுச்சொல் மறந்துவிட்டதா?",
+        subtitle: "உங்கள் பதிவு செய்த மின்னஞ்சலை உள்ளிடவும், மீட்டமைக்கும் இணைப்பு அனுப்பப்படும்",
+        email: "மின்னஞ்சல்",
+        placeholder: "உங்கள் மின்னஞ்சலை உள்ளிடவும்",
+        send: "மீட்டமைக்கும் இணைப்பு அனுப்பு",
+        back: '<a href="login.html">மீண்டும் உள்நுழை</a>'
+      }
+    };
+
+    // Get selected language from localStorage
+    const lang = localStorage.getItem("selectedLang") || "en";
+
+    // Apply translations
+    document.getElementById("title").textContent = translations[lang].title;
+    document.getElementById("subtitle").textContent = translations[lang].subtitle;
+    document.getElementById("label-email").textContent = translations[lang].email;
+    document.getElementById("input-email").placeholder = translations[lang].placeholder;
+    document.getElementById("send-btn").textContent = translations[lang].send;
+    document.getElementById("back-link").innerHTML = translations[lang].back;
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Net - Register</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4fdf4;
+      color: #333;
+      height: 100vh;
+      display: flex;
+      justify-content: center; /* center horizontally */
+      align-items: center;     /* center vertically */
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 90%;     
+      max-width: 1200px;
+      background: transparent;
+    }
+
+    /* Left (Register Form) */
+    .left {
+      flex: 1;
+      max-width: 400px;
+      background: #fff;
+      padding: 50px;
+      border-radius: 10px;
+      box-shadow: 0px 15px 50px rgba(0,0,0,0.15);
+    }
+
+    .left h2 {
+      color: #2e7d32;
+      margin-bottom: 5px;
+      font-size: 32px;
+      text-align: center;
+    }
+
+    .left p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    label {
+      font-size: 14px;
+      color: #333;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #2e7d32;
+    }
+
+    .register-btn {
+      width: 100%;
+      padding: 12px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .register-btn:hover {
+      background: #1b5e20;
+    }
+
+    .links {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .links a {
+      color: #2e7d32;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    .logo {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      z-index: 999;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    /* Right (Image Section) */
+    .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .right img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #fff;
+      color: #f9a825;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .farmers-helped {
+      background: #fff;
+      padding: 15px 25px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #2e7d32;
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <img src="wit.jpg" alt="Agro Net Logo">
+  </div>
+
+  <div class="container">
+    <!-- Left Section -->
+    <div class="left">
+      <h2 id="title">🌱 Agro Net</h2>
+      <p id="subtitle">Create your account to get started</p>
+      <form id="register-form">
+        <div class="form-group">
+          <label id="label-name">Full Name</label>
+          <input type="text" id="input-name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label id="label-email">Email</label>
+          <input type="email" id="input-email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label id="label-phone">Phone Number</label>
+          <input type="text" id="input-phone" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-group">
+          <label id="label-username">Username</label>
+          <input type="text" id="input-username" placeholder="Create a username" required>
+        </div>
+        <div class="form-group">
+          <label id="label-password">Password</label>
+          <input type="password" id="input-password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="register-btn" id="register-btn">Register</button>
+        <div class="links">
+          <p id="login-link">Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right">
+      <img src="https://img.freepik.com/premium-photo/tractor-with-advanced-fuel-efficiency-serene-farmland_153608-103019.jpg" alt="Farmers">
+    </div>
+  </div>
+
+  <script>
+    // 🌐 Translation dictionary
+    const translations = {
+      en: {
+        subtitle: "Create your account to get started",
+        name: "Full Name",
+        email: "Email",
+        phone: "Phone Number",
+        username: "Username",
+        password: "Password",
+        register: "Register",
+        placeholders: {
+          name: "Enter your full name",
+          email: "Enter your email",
+          phone: "Enter your phone number",
+          username: "Create a username",
+          password: "Enter your password"
+        },
+        loginText: 'Already have an account? <a href="login.html">Login here</a>'
+      },
+      ml: {
+        subtitle: "തുടങ്ങാൻ നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക",
+        name: "പൂർണ്ണ നാമം",
+        email: "ഇമെയിൽ",
+        phone: "ഫോൺ നമ്പർ",
+        username: "ഉപയോക്തൃനാമം",
+        password: "രഹസ്യവാക്ക്",
+        register: "രജിസ്റ്റർ",
+        placeholders: {
+          name: "നിങ്ങളുടെ പൂർണ്ണ നാമം നൽകുക",
+          email: "നിങ്ങളുടെ ഇമെയിൽ നൽകുക",
+          phone: "നിങ്ങളുടെ ഫോൺ നമ്പർ നൽകുക",
+          username: "ഒരു ഉപയോക്തൃനാമം സൃഷ്ടിക്കുക",
+          password: "നിങ്ങളുടെ രഹസ്യവാക്ക് നൽകുക"
+        },
+        loginText: 'ഇതിനകം ഒരു അക്കൗണ്ട് ഉണ്ടോ? <a href="login.html">ഇവിടെ ലോഗിൻ ചെയ്യുക</a>'
+      },
+      ta: {
+        subtitle: "தொடங்க உங்கள் கணக்கை உருவாக்கவும்",
+        name: "முழு பெயர்",
+        email: "மின்னஞ்சல்",
+        phone: "தொலைபேசி எண்",
+        username: "பயனர்பெயர்",
+        password: "கடவுச்சொல்",
+        register: "பதிவு செய்யவும்",
+        placeholders: {
+          name: "உங்கள் முழு பெயரை உள்ளிடவும்",
+          email: "உங்கள் மின்னஞ்சலை உள்ளிடவும்",
+          phone: "உங்கள் தொலைபேசி எண்ணை உள்ளிடவும்",
+          username: "ஒரு பயனர்பெயரை உருவாக்கவும்",
+          password: "உங்கள் கடவுச்சொல்லை உள்ளிடவும்"
+        },
+        loginText: 'ஏற்கனவே கணக்கு உள்ளதா? <a href="login.html">இங்கே உள்நுழைக</a>'
+      }
+    };
+
+    // 🌐 Get selected language from localStorage (default English)
+    const lang = localStorage.getItem("selectedLang") || "en";
+
+    // 🌐 Apply translations
+    document.getElementById("subtitle").textContent = translations[lang].subtitle;
+    document.getElementById("label-name").textContent = translations[lang].name;
+    document.getElementById("label-email").textContent = translations[lang].email;
+    document.getElementById("label-phone").textContent = translations[lang].phone;
+    document.getElementById("label-username").textContent = translations[lang].username;
+    document.getElementById("label-password").textContent = translations[lang].password;
+    document.getElementById("register-btn").textContent = translations[lang].register;
+
+    document.getElementById("input-name").placeholder = translations[lang].placeholders.name;
+    document.getElementById("input-email").placeholder = translations[lang].placeholders.email;
+    document.getElementById("input-phone").placeholder = translations[lang].placeholders.phone;
+    document.getElementById("input-username").placeholder = translations[lang].placeholders.username;
+    document.getElementById("input-password").placeholder = translations[lang].placeholders.password;
+
+    document.getElementById("login-link").innerHTML = translations[lang].loginText;
+
+    // Redirect after registration
+    document.getElementById("register-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("✅ Registration Successful!");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

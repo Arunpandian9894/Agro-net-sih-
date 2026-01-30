@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Net - Select Language</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("https://pixahive.com/wp-content/uploads/2021/04/Farmers-working-in-the-Paddy-Field-410858-pixahive.jpg") 
+                  no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+    .lang-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      text-decoration: none;
+    }
+    .lang-btn:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🌐 Select Your Language</h2>
+    <button class="lang-btn" onclick="selectLang('en')">English</button>
+    <button class="lang-btn" onclick="selectLang('ml')">മലയാളം (Malayalam)</button>
+    <button class="lang-btn" onclick="selectLang('ta')">தமிழ் (Tamil)</button>
+  </div>
+
+  <script>
+    function selectLang(lang){
+      localStorage.setItem('selectedLang', lang);
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

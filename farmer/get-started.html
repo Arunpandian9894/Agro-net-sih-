@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Net</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4fdf4; color: #333; }
+    .language-selector { text-align: right; padding: 15px 30px; }
+    select { padding: 8px 12px; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; }
+
+    /* Home Page */
+    .container { display: flex; justify-content: space-between; align-items: center; padding: 60px; }
+    .left { flex: 1; max-width: 50%; }
+    .left h1 { font-size: 48px; font-weight: bold; margin: 0; color: #000; }
+    .left h1 span { color: #2e7d32; }
+    .left p { font-size: 18px; margin: 20px 0 40px; color: #555; line-height: 1.6; }
+    .buttons { display: flex; gap: 15px; margin-bottom: 40px; }
+    .btn { padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+    .btn-green { background: #2e7d32; color: #fff; }
+    .btn-green:hover { background: #1b5e20; }
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 500px; }
+    .feature-card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .feature-card h3 { font-size: 16px; margin: 0 0 10px; color: #2e7d32; }
+    .feature-card p { font-size: 14px; margin: 0; color: #555; }
+    .right { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; }
+    .right img { max-width: 100%; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .badge { position: absolute; top: 20px; right: 20px; background: #fff; color: #f9a825; padding: 10px 20px; border-radius: 12px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .farmers-helped { background: #fff; padding: 15px 25px; border-radius: 12px; font-weight: bold; font-size: 18px; color: #2e7d32; position: absolute; bottom: 20px; left: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+    /* Login Page */
+    .login-box { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 350px; margin: 80px auto; }
+    .login-box h2 { text-align: center; margin-bottom: 20px; color: #2e7d32; }
+    .login-box input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; }
+    .login-box button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2e7d32; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    .login-box button:hover { background: #1b5e20; }
+  </style>
+</head>
+<body>
+
+  <!-- Language Selector -->
+  <div class="language-selector">
+    <select id="language">
+      <option value="en">English</option>
+      <option value="ta">தமிழ்</option>
+      <option value="ml">മലയാളം</option>
+    </select>
+  </div>
+
+  <!-- Home Page -->
+  <div id="homePage" class="container">
+    <div class="left">
+      <h1 id="title">AGRO NET <br><span></span></h1>
+      <p id="description">Your smart farming companion – connect, grow, and succeed with technology in agriculture.</p>
+      <div class="buttons">
+        <button class="btn btn-green" id="getStarted">Get Started</button>
+      </div>
+      <div class="features">
+        <div class="feature-card">
+          <h3 id="f1-title">AI Query Support</h3>
+          <p id="f1-desc">Ask questions in your language</p>
+        </div>
+        <div class="feature-card">
+          <h3 id="f2-title">Multilingual</h3>
+          <p id="f2-desc">Support for regional languages</p>
+        </div>
+        <div class="feature-card">
+          <h3 id="f3-title">Market Linkage</h3>
+          <p id="f3-desc">Connect with buyers directly</p>
+        </div>
+        <div class="feature-card">
+          <h3 id="f4-title">Early Warnings</h3>
+          <p id="f4-desc">Pest & weather alerts</p>
+        </div>
+      </div>
+    </div>
+    <div class="right">
+      <img src="https://img.freepik.com/premium-photo/tractor-with-advanced-fuel-efficiency-serene-farmland_153608-103019.jpg" alt="Smart Farming">
+     
+    </div>
+  </div>
+
+  <!-- Login Page -->
+  <div id="loginPage" style="display:none;">
+    <div class="login-box">
+      <h2 id="loginTitle">Login</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button id="loginBtn">Login</button>
+    </div>
+  </div>
+
+  <script>
+    // Translations
+    const translations = {
+      en: {
+        title: "AGRO NET",
+        description: "Your smart farming companion – connect, grow, and succeed with technology in agriculture.",
+        getStarted: "Get Started",
+        f1: { title: "AI Query Support", desc: "Ask questions in your language" },
+        f2: { title: "Multilingual", desc: "Support for regional languages" },
+        f3: { title: "Market Linkage", desc: "Connect with buyers directly" },
+        f4: { title: "Early Warnings", desc: "Pest & weather alerts" },
+        badge: "15+ Languages",
+        farmers: "1M+ Farmers Helped",
+        login: { title: "Login", user: "Username", pass: "Password", btn: "Login" }
+      },
+      ta: {
+        title: "அக்ரோ நெட்",
+        description: "விவசாயிகளை பன்மொழி ஆதரவு, சந்தை இணைப்பு மற்றும் முன்கூட்டிய எச்சரிக்கை அமைப்புகளுடன் வலுவூட்டும் செயற்கை நுண்ணறிவு.",
+        getStarted: "தொடங்கு",
+        f1: { title: "ஏஐ கேள்வி ஆதரவு", desc: "உங்கள் மொழியில் கேள்விகள் கேளுங்கள்" },
+        f2: { title: "பன்மொழி", desc: "பிராந்திய மொழிகளுக்கு ஆதரவு" },
+        f3: { title: "சந்தை இணைப்பு", desc: "வாங்குபவர்களுடன் நேரடியாக இணைக்கவும்" },
+        f4: { title: "முன்னெச்சரிக்கை எச்சரிக்கை", desc: "பூச்சி & காலநிலை எச்சரிக்கைகள்" },
+        badge: "15+ மொழிகள்",
+        farmers: "10 லட்சம்+ விவசாயிகள் பயன்பெற்றனர்",
+        login: { title: "உள்நுழைவு", user: "பயனர்பெயர்", pass: "கடவுச்சொல்", btn: "உள்நுழை" }
+      },
+      ml: {
+        title: "അഗ്രോ നെറ്റ്",
+        description: "കർഷകരെ ബഹുഭാഷാ പിന്തുണ, മാർക്കറ്റ് ലിങ്കേജ്, മുൻകരുതൽ മുന്നറിയിപ്പുകൾ എന്നിവയുമായി ശക്തിപ്പെടുത്തുന്ന AI.",
+        getStarted: "ആരംഭിക്കുക",
+        f1: { title: "AI ചോദ്യ പിന്തുണ", desc: "നിങ്ങളുടെ ഭാഷയിൽ ചോദ്യങ്ങൾ ചോദിക്കുക" },
+        f2: { title: "ബഹുഭാഷാ", desc: "പ്രാദേശിക ഭാഷകൾക്ക് പിന്തുണ" },
+        f3: { title: "മാർക്കറ്റ് ലിങ്കേജ്", desc: "വാങ്ങുന്നവരുമായി നേരിട്ട് ബന്ധപ്പെടുക" },
+        f4: { title: "മുൻകരുതൽ മുന്നറിയിപ്പ്", desc: "കീടങ്ങളും കാലാവസ്ഥയും മുന്നറിയിപ്പ്" },
+        badge: "15+ ഭാഷകൾ",
+        farmers: "10 ലക്ഷം+ കർഷകർക്ക് സഹായം",
+        login: { title: "ലോഗിൻ", user: "ഉപയോക്തൃനാമം", pass: "പാസ്വേഡ്", btn: "ലോഗിൻ" }
+      }
+    };
+
+    const langSelect = document.getElementById("language");
+
+    function changeLanguage(lang) {
+      const t = translations[lang];
+      // Home page
+      if (document.getElementById("homePage").style.display !== "none") {
+        document.getElementById("title").innerHTML = t.title;
+        document.getElementById("description").innerHTML = t.description;
+        document.getElementById("getStarted").innerHTML = t.getStarted;
+        document.getElementById("f1-title").innerHTML = t.f1.title;
+        document.getElementById("f1-desc").innerHTML = t.f1.desc;
+        document.getElementById("f2-title").innerHTML = t.f2.title;
+        document.getElementById("f2-desc").innerHTML = t.f2.desc;
+        document.getElementById("f3-title").innerHTML = t.f3.title;
+        document.getElementById("f3-desc").innerHTML = t.f3.desc;
+        document.getElementById("f4-title").innerHTML = t.f4.title;
+        document.getElementById("f4-desc").innerHTML = t.f4.desc;
+        document.getElementById("badge").innerHTML = t.badge;
+        document.getElementById("farmers").innerHTML = t.farmers;
+      }
+      // Login page
+      if (document.getElementById("loginPage").style.display !== "none") {
+        document.getElementById("loginTitle").innerHTML = t.login.title;
+        document.getElementById("username").placeholder = t.login.user;
+        document.getElementById("password").placeholder = t.login.pass;
+        document.getElementById("loginBtn").innerHTML = t.login.btn;
+      }
+    }
+
+    // Save language
+    langSelect.addEventListener("change", (e) => {
+      const selectedLang = e.target.value;
+      localStorage.setItem("selectedLang", selectedLang);
+      changeLanguage(selectedLang);
+    });
+
+    // Load saved language
+    window.addEventListener("load", () => {
+      const savedLang = localStorage.getItem("selectedLang") || "en";
+      langSelect.value = savedLang;
+      changeLanguage(savedLang);
+
+      // Handle navigation
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("page") === "login") {
+        document.getElementById("homePage").style.display = "none";
+        document.getElementById("loginPage").style.display = "block";
+        changeLanguage(savedLang);
+      }
+    });
+
+    // Redirect button
+    document.getElementById("getStarted").addEventListener("click", () => {
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
